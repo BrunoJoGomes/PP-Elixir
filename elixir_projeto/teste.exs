@@ -1,12 +1,9 @@
 # IO.puts("Hello world!")
 
-# # IO.puts(1+2)
-
+# IO.puts(1+2)
 # num = 5
 # num2 = 2
-
 # resultado = num + num2
-
 # IO.puts(resultado)
 
 # if resultado >= 8 do
@@ -46,9 +43,7 @@
 # IO.puts(inteiro+flutuante)
 
 # nome = "Bruno"
-
 # frase = "Frase com \"aspas\" "
-
 # concatenada = "Linguagem" <> " " <> "Elixir"
 
 # IO.puts(nome)
@@ -56,7 +51,6 @@
 # IO.puts(concatenada)
 
 # lista = ["A", "B", "C"]
-
 # nova_lista = lista ++ ["D"]
 
 # IO.inspect(lista)
@@ -76,18 +70,97 @@
 
 # IO.puts(letra+numero)
 
-defmodule Moeda do
-  defstruct valor: 0.0
+# defmodule Moeda do
+#   defstruct valor: 0.0
 
-  def para_dolar(%Moeda{valor: valor}) do
-    valor / 5.0
-  end
+#   def para_dolar(%Moeda{valor: valor}) do
+#     valor / 5.0
+#   end
 
-  def conversao do
-    meu_valor = %Moeda{valor: 100.0}
-    IO.puts("Valor em reais: #{meu_valor.valor}")
-    IO.puts("Valor em dólares: #{para_dolar(meu_valor)}")
-  end
-end
+#   def conversao do
+#     meu_valor = %Moeda{valor: 100.0}
+#     IO.puts("Valor em reais: #{meu_valor.valor}")
+#     IO.puts("Valor em dólares: #{para_dolar(meu_valor)}")
+#   end
+# end
 
-Moeda.conversao()
+# Moeda.conversao()
+
+
+
+# Atribuir função a uma variável
+# dobrar = fn x -> x * 2 end
+# IO.puts("Resultado: #{dobrar.(5)}")
+
+
+# Retornar uma função de dentro de outra função
+# defmodule Saudacao do
+#   def criar(prefixo), do: fn nome -> "#{prefixo}, #{nome}!" end
+# end
+
+# ola = Saudacao.criar("Olá")
+# IO.puts(ola.("Celso!"))
+
+
+# Armazenar funções em uma estrutura de dados (lista)
+# funcoes = [fn x -> x + 1 end, fn x -> x * 2 end]
+# IO.puts("Resultado aplicando 2º função da lista: #{Enum.at(funcoes, 1).(5)}")
+
+# Passar função como parâmetro
+# defmodule Saudacao do
+#   def mostrar(func, nome), do: func.(nome)
+# end
+
+# cumprimentar = fn nome -> "Olá, #{nome}!" end
+
+# IO.puts(Saudacao.mostrar(cumprimentar, "Bianca!"))
+
+
+# Função de alta ordem com polimorfismo
+# defmodule Operacoes do
+#   def aplicar(func, valor) do
+#     func.(valor)
+#   end
+# end
+# dobrar = fn x -> x * 2 end
+# quadrado = fn x -> x * x end
+# IO.puts("Resultado da função dobrar: #{Operacoes.aplicar(dobrar, 5)}")
+# IO.puts("Resultado da função quadrado: #{Operacoes.aplicar(quadrado, 5)}")
+
+# MAP
+# numeros = [1, 2, 3, 4]
+# dobrados = Enum.map(numeros, fn x -> x * 2 end)
+# IO.inspect(dobrados)
+
+# REDUCE
+# soma = Enum.reduce(numeros, 0, fn x, acc -> acc + x end)
+# IO.puts("Resultado reduce: #{soma}")
+
+# FILTER
+# pares = Enum.filter(numeros, fn x -> rem(x, 2) == 0 end)
+# IO.inspect(pares)
+
+
+# Encadeamento de funções
+# resultado =
+#   [1, 2, 3, 4]
+#   |> Enum.map(fn x -> x * 2 end)   # Dobra cada número
+#   |> Enum.filter(fn x -> rem(x, 4) == 0 end)  # Filtra divisíveis por 4
+
+# IO.inspect(resultado)
+
+# Função parcial
+
+# soma = fn a, b -> a + b end
+# #Função parcial
+# soma_com_5 = fn x -> soma.(5, x) end
+
+# IO.puts("Resultado: #{soma_com_5.(10)}")
+
+# Função parcial com & "Currying simulado"
+
+soma = fn a, b -> a + b end
+#Função parcial
+soma_com_5 = &soma.(5, &1) # Fixa o primeiro argumento 
+
+IO.puts("Resultado: #{soma_com_5.(10)}")
