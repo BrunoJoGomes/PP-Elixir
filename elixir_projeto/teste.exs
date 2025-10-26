@@ -159,8 +159,126 @@
 
 # Função parcial com & "Currying simulado"
 
-soma = fn a, b -> a + b end
-#Função parcial
-soma_com_5 = &soma.(5, &1) # Fixa o primeiro argumento 
+# soma = fn a, b -> a + b end
+# #Função parcial
+# soma_com_5 = &soma.(5, &1) # Fixa o primeiro argumento
 
-IO.puts("Resultado: #{soma_com_5.(10)}")
+# IO.puts("Resultado: #{soma_com_5.(10)}")
+
+
+# spawn/1
+# spawn(fn -> IO.puts("Olá, Celso do processo criado com spawn/1!") end)
+
+# spawn/3
+# defmodule Saudacao do
+#   def ola do
+#     IO.puts("Olá, Celso do processo criado com spawn/3!")
+#   end
+# end
+
+# spawn(Saudacao, :ola, [])
+
+# task
+# task = Task.async(fn -> 1 + 2 end)
+# resultado = Task.await(task)
+# IO.puts("Resultado: #{resultado}")
+
+
+# defmodule Receptor do
+#   def start do
+#     receive do
+#       {:msg, texto} ->
+#         IO.puts("Recebi: #{texto}")
+#     end
+#   end
+# end
+
+# pid = spawn(Receptor, :start, [])
+# send(pid, {:msg, "Oi do outro processo!"})
+
+
+# defmodule Filho do
+#   def trabalho(remetente) do
+#     :timer.sleep(1000)
+#     send(remetente, :feito)
+#   end
+# end
+
+# _pid = spawn(Filho, :trabalho, [self()])
+
+# receive do
+#   :feito -> IO.puts("O processo filho terminou seu trabalho!")
+# end
+
+
+# Processo 1
+# spawn(fn ->
+#   for i <- 1..3 do
+#     IO.puts("Processo 1: #{i}")
+#     :timer.sleep(500)
+#   end
+# end)
+
+# # Processo 2
+# spawn(fn ->
+#   for i <- 1..3 do
+#     IO.puts("Processo 2: #{i}")
+#     :timer.sleep(700)
+#   end
+# end)
+
+# :timer.sleep(3000)
+
+
+
+# defmodule Loop do
+#   def start do
+#     loop()
+#   end
+
+#   defp loop do
+#     receive do
+#       {:msg, texto} ->
+#         IO.puts("Recebi mensagem: #{texto}")
+#         loop()
+#     end
+#   end
+# end
+
+# pid = spawn(Loop, :start, [])
+
+# send(pid, {:msg, "Olá, Celso"})
+# send(pid, {:msg, "Como vai?"})
+
+
+defmodule Contador do
+  use GenServer
+
+  def start_link(valor_inicial) do
+    GenServer.start_link(__MODULE__, valor_inicial, name: __MODULE__)
+  end
+
+  def incrementar do
+    GenServer.cast(__MODULE__, :inc)
+  end
+
+  def valor do
+    GenServer.call(__MODULE__, :valor)
+  end
+
+  def init(valor_inicial) do
+    {:ok, valor_inicial}
+  end
+
+  def handle_cast(:inc, estado) do
+    {:noreply, estado + 1}
+  end
+
+  def handle_call(:valor, _from, estado) do
+    {:reply, estado, estado}
+  end
+end
+
+{:ok, _pid} = Contador.start_link(0)
+Contador.incrementar()
+IO.puts("Valor atual: #{Contador.valor()}")
